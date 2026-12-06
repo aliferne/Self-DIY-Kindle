@@ -355,13 +355,13 @@ C_SOURCES += \
 # C 源文件 — Chip layer
 ######################################
 C_SOURCES += \
-  chip/stm32f4/gpio_chip.c \
-  chip/stm32f4/i2c_chip.c \
-  chip/stm32f4/i2s_chip.c \
-  chip/stm32f4/spi_chip.c \
-  chip/stm32f4/sys_chip.c \
-  chip/stm32f4/sdio_chip.c \
-  chip/stm32f4/uart_chip.c \
+  chip/stm32f4/chip_gpio.c \
+  chip/stm32f4/chip_i2c.c \
+  chip/stm32f4/chip_i2s.c \
+  chip/stm32f4/chip_spi.c \
+  chip/stm32f4/chip_sys.c \
+  chip/stm32f4/chip_sdio.c \
+  chip/stm32f4/chip_uart.c \
   chip/stm32f4/irq/irq_gpio_exti.c \
   chip/stm32f4/irq/irq_sys_it.c \
   chip/stm32f4/irq/irq_sdio.c \

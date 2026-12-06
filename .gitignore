@@ -28,3 +28,12 @@ ctags
 
 # datasheets
 /datasheets
+
+# vim related
+*.swp
+*.swo
+*.vim
+
+# large files
+*.wav
+
