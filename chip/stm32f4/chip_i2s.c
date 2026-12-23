@@ -2,6 +2,7 @@
 #include "bsp_i2s.h"
 #include "bsp_handle.h"
 #include "main.h" 
+#include "i2s.h" 
 #include "stm32f4xx_hal_i2s.h" 
 
 #define ASSERT_DEV_EXISTS(d) \
@@ -29,7 +30,8 @@ void HAL_I2S_ErrorCallback(I2S_HandleTypeDef *hi2s);
 
 static inline bool hal_i2s_write(i2s_t *d, uint16_t *buf, uint16_t size)
 {
-    i2s_mode_t mode         = d->mode;
+    I2S_HandleTypeDef *hi2s  = d->handle;
+    i2s_mode_t mode          = d->mode;
 
     if (mode == i2s_blocking) {
         return HAL_I2S_Transmit(hi2s, buf, size, I2S_BLOCK_TIMEOUT) == HAL_OK;
