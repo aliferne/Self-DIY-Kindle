@@ -500,11 +500,6 @@ OBJECTS = $(C_OBJECTS) $(ASM_OBJECTS)
 ######################################
 # 构建规则
 ######################################
-.PHONY: all syntax clean
-
-all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
-	@echo "====== Build complete: $^ ======"
-
 $(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR)
 	@mkdir -p $(dir $@)
 	$(CC) -c $(CFLAGS) -Wa,-a,-ad,-alms=$(basename $@).lst $< -o $@
@@ -525,6 +520,22 @@ $(BUILD_DIR)/%.bin: $(BUILD_DIR)/%.elf | $(BUILD_DIR)
 
 $(BUILD_DIR):
 	mkdir -p $@
+
+.PHONY: all flash syntax clean
+
+all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
+	@echo "====== Build complete: $^ ======"
+
+FLASH_PRG 			:= openocd
+FLASH_CFG 			:= interface/jlink.cfg
+FLASH_PROTOCOL  	:= swd
+FLASH_CHIP_SERIES	:= stm32f4x
+FLASH_BIN			:= $(BUILD_DIR)/$(TARGET).elf
+flash:
+	$(FLASH_PRG) -f $(FLASH_CFG) \
+		-c "transport select $(FLASH_PROTOCOL)" \
+		-f target/$(FLASH_CHIP_SERIES).cfg \
+		-c "program $(FLASH_BIN) verify reset exit"
 
 # NOTICE THAT SHOULD `make syntax FILE=xxx.c` to check
 syntax:
