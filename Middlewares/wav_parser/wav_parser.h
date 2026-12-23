@@ -427,7 +427,7 @@ int main(void)
     WAV_LOG("<=== Start testing\n");
 #ifndef WAV_FILE
     // NOTE: please put a random music here by yourself or just
-    // compile with -DWAV_FILE=/path/to/wav
+    // compile with -DWAV_FILE="\"/path/to/wav\""
     #define WAV_FILE "Middlewares/wav_parser/output.wav"
     // #define WAV_FILE "output.wav"
 #endif // WAV_FILE
