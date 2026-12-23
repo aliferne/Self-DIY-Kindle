@@ -8,6 +8,11 @@
 /bin
 /obj
 /out
+*.out
+*.exe
+*.d
+*.o
+*.obj
 
 # eide template
 *.ept
